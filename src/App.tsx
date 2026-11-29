@@ -359,11 +359,11 @@ export function App() {
                     <span>أكثر من 35 عام في مجال التنمية وتطوير الأعمال</span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white">
+                  <div className="space-y-4 sm:space-y-5">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.35] text-white">
                       مجموعة اراك للتنمية
                     </h1>
-                    <div className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#C99E4C] tracking-wide">
+                    <div className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#C99E4C] tracking-wide pt-1">
                       مستقبل التنمية
                     </div>
                   </div>
@@ -676,6 +676,7 @@ export function App() {
 }
 
 export default App;
+
 
 
 
