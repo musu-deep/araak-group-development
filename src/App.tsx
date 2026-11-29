@@ -209,41 +209,53 @@ export function App() {
                 </div>
               </div>
 
-              {/* الفروع موزعة أفقياً بمرونة دون فراغات سفلية */}
+              {/* الفروع موزعة أفقياً: بطاقتان متجاورتان والثالثة تمتد بكامل العرض أفقياً، وتعود رباعية (2×2) عند إضافة رابع */}
               {isUnlocked ? (
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch">
-                  {axis.branches.map((branch) => (
-                    <div
-                      key={branch.id}
-                      className="rounded-2xl border border-white/10 bg-[#06161A]/85 p-3.5 flex flex-col justify-between space-y-2"
-                    >
-                      <div className="text-xs font-bold text-[#E8C882] border-b border-white/5 pb-1.5">
-                        {branch.title}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 items-stretch">
+                  {axis.branches.map((branch, idx) => {
+                    const isLastOdd =
+                      axis.branches.length % 2 === 1 && idx === axis.branches.length - 1;
+                    return (
+                      <div
+                        key={branch.id}
+                        className={`rounded-2xl border border-white/10 bg-[#06161A]/85 p-4 flex flex-col justify-between space-y-2.5 ${
+                          isLastOdd ? 'sm:col-span-2' : ''
+                        }`}
+                      >
+                        <div className="text-xs sm:text-sm font-bold text-[#E8C882] border-b border-white/10 pb-2">
+                          {branch.title}
+                        </div>
+                        <ul
+                          className={`flex-1 ${
+                            isLastOdd
+                              ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
+                              : 'space-y-2'
+                          }`}
+                        >
+                          {branch.items.map((item) => (
+                            <li
+                              key={item.title}
+                              className="rounded-xl border border-white/5 bg-[#0B1C2C]/80 p-2.5 flex flex-col justify-between"
+                            >
+                              <div className="flex items-center justify-between gap-1.5">
+                                <span className="text-xs font-semibold text-white">{item.title}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => goToSceneId('routing', item.targetRouting)}
+                                  className="text-[11px] text-[#C99E4C] hover:underline shrink-0"
+                                >
+                                  تحويل
+                                </button>
+                              </div>
+                              <p className="text-[11px] text-slate-300/85 mt-1 leading-relaxed">
+                                {item.description}
+                              </p>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <ul className="space-y-1.5 flex-1">
-                        {branch.items.map((item) => (
-                          <li
-                            key={item.title}
-                            className="rounded-xl border border-white/5 bg-[#0B1C2C]/80 p-2"
-                          >
-                            <div className="flex items-center justify-between gap-1.5">
-                              <span className="text-xs font-semibold text-white">{item.title}</span>
-                              <button
-                                type="button"
-                                onClick={() => goToSceneId('routing', item.targetRouting)}
-                                className="text-[11px] text-[#C99E4C] hover:underline shrink-0"
-                              >
-                                تحويل
-                              </button>
-                            </div>
-                            <p className="text-[11px] text-slate-300/85 mt-0.5 leading-relaxed">
-                              {item.description}
-                            </p>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-[#C99E4C]/40 bg-[#06161A]/80 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -680,6 +692,7 @@ export function App() {
 }
 
 export default App;
+
 
 
 
