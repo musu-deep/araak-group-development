@@ -1,4 +1,5 @@
-﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import { DevelopmentalSnippets } from './components/DevelopmentalSnippets';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessGateModal, VisitorAccessData } from './components/AccessGateModal';
 import { FloatingNavbar } from './components/FloatingNavbar';
 import { SmartRoutingSection } from './components/SmartRoutingSection';
@@ -268,7 +269,8 @@ export function App() {
                 </div>
               )}
             </div>
-          </div>
+            <DevelopmentalSnippets />
+    </div>
         );
       })}
     </div>
@@ -579,7 +581,8 @@ export function App() {
                             تحويل
                           </button>
                         </div>
-                      </div>
+                        <DevelopmentalSnippets />
+    </div>
                     );
                   })}
                 </div>
@@ -665,11 +668,13 @@ export function App() {
         }}
         onUnlock={handleUnlockGate}
       />
+      <DevelopmentalSnippets />
     </div>
   );
 }
 
 export default App;
+
 
 
 
