@@ -75,8 +75,8 @@ export const DevelopmentalSnippets: React.FC = () => {
   };
 
   return (
-    <section id="snippets" dir="rtl" className="py-20 px-4 sm:px-8 max-w-6xl mx-auto">
-      <div className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-[#0B1210] shadow-2xl min-h-[480px] flex flex-col justify-between">
+    <section id="snippets" dir="rtl" className="py-16 px-4 sm:px-8 max-w-6xl mx-auto">
+      <div className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-[#0B1210] shadow-2xl min-h-[460px] flex flex-col justify-between">
         <div
           className="absolute inset-0 bg-cover bg-center transition-all duration-700 scale-105"
           style={{ backgroundImage: `url(${current.image})` }}
@@ -107,15 +107,15 @@ export const DevelopmentalSnippets: React.FC = () => {
           </div>
         </div>
 
-        <div className="relative z-10 px-8 sm:px-14 my-10 max-w-2xl">
-          <blockquote className="text-3xl sm:text-5xl font-extrabold leading-snug text-white">
+        <div className="relative z-10 px-8 sm:px-14 my-10 max-w-3xl">
+          <blockquote className="text-xl sm:text-3xl md:text-[34px] font-bold leading-[1.85] sm:leading-[1.95] text-white tracking-normal">
             <span className="text-white/40 ml-2">”</span>
             <span style={{ color: current.accentColor }}>{current.highlight}</span>{' '}
             <span>{current.body}</span>
             <span className="text-white/40 mr-2">“</span>
           </blockquote>
           <div
-            className="h-1 w-20 mt-6 rounded-full transition-colors duration-500"
+            className="h-1 w-20 mt-7 rounded-full transition-colors duration-500"
             style={{ backgroundColor: current.accentColor }}
           />
         </div>

@@ -269,8 +269,7 @@ export function App() {
                 </div>
               )}
             </div>
-            <DevelopmentalSnippets />
-    </div>
+</div>
         );
       })}
     </div>
@@ -357,14 +356,17 @@ export function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-8 space-y-6">
                   <div className="inline-flex items-center gap-3 rounded-full border border-[#C99E4C]/40 bg-[#0B1C2C]/80 px-4 py-1.5 text-xs sm:text-sm text-[#E8C882] backdrop-blur-md">
-                    <span>{SCENE_META[0].eyebrow}</span>
-                    <span className="opacity-50">•</span>
-                    <span>{ARAAK_IDENTITY.reachMetric}</span>
+                    <span>أكثر من 35 عام في مجال التنمية وتطوير الأعمال</span>
                   </div>
 
-                  <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white">
-                    {ARAAK_IDENTITY.tagline}
-                  </h1>
+                  <div className="space-y-2">
+                    <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight text-white">
+                      مجموعة اراك للتنمية
+                    </h1>
+                    <div className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#C99E4C] tracking-wide">
+                      مستقبل التنمية
+                    </div>
+                  </div>
 
                   <p className="max-w-3xl text-base sm:text-xl leading-relaxed text-slate-200/90">
                     {ARAAK_IDENTITY.aboutSummary}
@@ -581,8 +583,7 @@ export function App() {
                             تحويل
                           </button>
                         </div>
-                        <DevelopmentalSnippets />
-    </div>
+</div>
                     );
                   })}
                 </div>
@@ -632,6 +633,8 @@ export function App() {
                   ))}
                 </div>
               </div>
+
+              <DevelopmentalSnippets />
             </div>
           </div>
         </section>
@@ -668,12 +671,14 @@ export function App() {
         }}
         onUnlock={handleUnlockGate}
       />
-      <DevelopmentalSnippets />
-    </div>
+</div>
   );
 }
 
 export default App;
+
+
+
 
 
 
