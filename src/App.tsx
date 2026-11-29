@@ -166,69 +166,65 @@ export function App() {
   const featuredCompany =
     ARAAK_COMPANIES.find((c) => c.id === featuredCompanyId) || ARAAK_COMPANIES[0];
 
-  const renderAxisGrid = (axes: StrategicAxis[]) => (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    const renderAxisGrid = (axes: StrategicAxis[]) => (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
       {axes.map((axis) => {
         const isUnlocked = !axis.requiresGate || unlockedAxisIds.includes(axis.id);
         return (
           <div
             key={axis.id}
-            className="rounded-3xl border border-white/15 bg-[#08191E]/75 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-2xl"
+            className="rounded-3xl border border-white/15 bg-[#08191E]/80 backdrop-blur-2xl overflow-hidden shadow-2xl"
           >
-            <div className="p-6 space-y-5">
-              {/* بطاقة صورة عالية الدقة داخل حاوية المحور */}
-              <div className="relative h-44 w-full overflow-hidden rounded-2xl border border-white/10">
-                <img
-                  src={axis.imageUrl}
-                  alt={axis.imageAlt}
-                  className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08191E] via-[#08191E]/35 to-transparent" />
-                <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between gap-2">
-                  <span className="rounded-lg border border-[#C99E4C]/40 bg-[#06161A]/85 px-3 py-1 text-xs font-bold text-[#F3D89B] backdrop-blur-md">
-                    محور {axis.code} — {axis.title}
+            <div className="p-5 sm:p-6 space-y-4">
+              {/* ترويسة أفقية مدمجة: الصورة المصغرة يميناً والعنوان والوصف وزر التواصل يساراً */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center border-b border-white/10 pb-4">
+                <div className="sm:col-span-5 relative h-32 w-full overflow-hidden rounded-2xl border border-white/10">
+                  <img
+                    src={axis.imageUrl}
+                    alt={axis.imageAlt}
+                    className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08191E]/85 via-transparent to-transparent" />
+                  <span className="absolute bottom-2 right-2 rounded-lg border border-[#C99E4C]/40 bg-[#06161A]/90 px-2.5 py-0.5 text-[11px] font-bold text-[#F3D89B]">
+                    محور {axis.code}
                   </span>
                 </div>
-              </div>
-                <HeroEntityShowcase
-                  onNavigateScene={(scene) => setActiveScene(scene)}
-                  onDirectContact={(targetName) => {
-                    setRoutingTarget(targetName);
-                    setActiveScene('routing');
-                  }}
-                />
 
-              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
-                <div>
-                  <h3 className="text-2xl font-bold text-white">{axis.title}</h3>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-1">{axis.summary}</p>
+                <div className="sm:col-span-7 flex flex-col justify-between space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-xl font-bold text-white leading-snug">{axis.title}</h3>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        requestAxisAccess(axis, () =>
+                          goToSceneId('routing', `${axis.title} (${axis.routingLabel})`)
+                        )
+                      }
+                      className="rounded-xl border border-[#C99E4C]/45 bg-[#C99E4C]/15 px-3 py-1.5 text-xs font-bold text-[#F3D89B] hover:bg-[#C99E4C] hover:text-[#06161A] transition shrink-0"
+                    >
+                      تواصل مباشر
+                    </button>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">{axis.summary}</p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() =>
-                    requestAxisAccess(axis, () =>
-                      goToSceneId('routing', `${axis.title} (${axis.routingLabel})`)
-                    )
-                  }
-                  className="rounded-xl border border-[#C99E4C]/45 bg-[#C99E4C]/15 px-3.5 py-2 text-xs font-bold text-[#F3D89B] hover:bg-[#C99E4C] hover:text-[#06161A] transition"
-                >
-                  تواصل مباشر
-                </button>
               </div>
 
+              {/* الفروع موزعة أفقياً بمرونة دون فراغات سفلية */}
               {isUnlocked ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 items-stretch">
                   {axis.branches.map((branch) => (
                     <div
                       key={branch.id}
-                      className="rounded-2xl border border-white/10 bg-[#06161A]/85 p-4 space-y-2.5"
+                      className="rounded-2xl border border-white/10 bg-[#06161A]/85 p-3.5 flex flex-col justify-between space-y-2"
                     >
-                      <div className="text-sm font-bold text-[#E8C882]">{branch.title}</div>
-                      <ul className="space-y-2">
+                      <div className="text-xs font-bold text-[#E8C882] border-b border-white/5 pb-1.5">
+                        {branch.title}
+                      </div>
+                      <ul className="space-y-1.5 flex-1">
                         {branch.items.map((item) => (
                           <li
                             key={item.title}
-                            className="rounded-xl border border-white/5 bg-[#0B1C2C]/80 p-2.5"
+                            className="rounded-xl border border-white/5 bg-[#0B1C2C]/80 p-2"
                           >
                             <div className="flex items-center justify-between gap-1.5">
                               <span className="text-xs font-semibold text-white">{item.title}</span>
@@ -240,7 +236,7 @@ export function App() {
                                 تحويل
                               </button>
                             </div>
-                            <p className="text-[11px] text-slate-300/85 mt-1 leading-relaxed">
+                            <p className="text-[11px] text-slate-300/85 mt-0.5 leading-relaxed">
                               {item.description}
                             </p>
                           </li>
@@ -250,26 +246,26 @@ export function App() {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-[#C99E4C]/40 bg-[#06161A]/80 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="text-sm font-bold text-[#E8C882]">
+                <div className="rounded-2xl border border-dashed border-[#C99E4C]/40 bg-[#06161A]/80 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                  <div className="space-y-0.5">
+                    <div className="text-xs sm:text-sm font-bold text-[#E8C882]">
                       افتح المسارات التفصيلية لـ ({axis.title})
                     </div>
-                    <p className="text-xs text-slate-300">
+                    <p className="text-[11px] text-slate-300">
                       سجّل الاسم والبريد الإلكتروني لمرة واحدة لاستعراض التفاصيل الكاملة ومسارات التواصل المباشر.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => requestAxisAccess(axis)}
-                    className="rounded-xl bg-[#C99E4C] px-5 py-2.5 text-xs font-bold text-[#06161A] hover:bg-[#dcaf59] shrink-0"
+                    className="rounded-xl bg-[#C99E4C] px-4 py-2 text-xs font-bold text-[#06161A] hover:bg-[#dcaf59] shrink-0"
                   >
                     دخول بالاسم والإيميل
                   </button>
                 </div>
               )}
             </div>
-</div>
+          </div>
         );
       })}
     </div>
@@ -514,6 +510,14 @@ export function App() {
                 </div>
               </div>
 
+              {/* حاوية مستقلة لاستعراض كيانات المجموعة */}
+              <div className="rounded-3xl border border-white/15 bg-[#08191E]/75 backdrop-blur-2xl p-5 shadow-xl">
+                <HeroEntityShowcase
+                  onNavigateScene={(scene) => goToSceneId(scene)}
+                  onDirectContact={(targetName) => goToSceneId('routing', targetName)}
+                />
+              </div>
+
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 <div className="lg:col-span-5 rounded-3xl border border-[#C99E4C]/35 bg-[#091B22]/85 backdrop-blur-2xl overflow-hidden flex flex-col justify-between shadow-2xl">
                   <div>
@@ -676,6 +680,7 @@ export function App() {
 }
 
 export default App;
+
 
 
 
