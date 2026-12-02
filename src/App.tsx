@@ -173,19 +173,19 @@ export function App() {
         return (
           <div
             key={axis.id}
-            className="rounded-3xl border border-[#DDD6C7] bg-white/90 backdrop-blur-xl overflow-hidden shadow-[0_10px_28px_rgba(15,23,42,0.05)]"
+            className="rounded-3xl border border-[#E2E8F0] bg-white/90 backdrop-blur-xl overflow-hidden shadow-[0_10px_28px_rgba(15,23,42,0.05)]"
           >
             <div className="p-5 sm:p-6 space-y-4">
               {/* ترويسة أفقية مدمجة: الصورة المصغرة يميناً والعنوان والوصف وزر التواصل يساراً */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center border-b border-[#EAE5DA] pb-4">
-                <div className="sm:col-span-5 relative h-32 w-full overflow-hidden rounded-2xl border border-[#E4DEC9]">
+                <div className="sm:col-span-5 relative h-32 w-full overflow-hidden rounded-2xl border border-[#E2E8F0]">
                   <img
                     src={axis.imageUrl}
                     alt={axis.imageAlt}
                     className="h-full w-full object-cover object-center transition duration-700 hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-transparent to-transparent" />
-                  <span className="absolute bottom-2 right-2 rounded-lg border border-[#E5D7B8] bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#8C5E14]">
+                  <span className="absolute bottom-2 right-2 rounded-lg border border-[#E5D7B8] bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#1E3A5F]">
                     محور {axis.code}
                   </span>
                 </div>
@@ -200,7 +200,7 @@ export function App() {
                           goToSceneId('routing', `${axis.title} (${axis.routingLabel})`)
                         )
                       }
-                      className="rounded-xl border border-[#C9AD74] bg-[#FAF6EE] px-3 py-1.5 text-xs font-bold text-[#8C5E14] hover:bg-[#9A6B1F] hover:text-white transition shrink-0"
+                      className="rounded-xl border border-[#C9AD74] bg-[#F8F9FA] px-3 py-1.5 text-xs font-bold text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white transition shrink-0"
                     >
                       تواصل مباشر
                     </button>
@@ -218,11 +218,11 @@ export function App() {
                     return (
                       <div
                         key={branch.id}
-                        className={`rounded-2xl border border-[#E4DEC9] bg-[#06161A]/85 p-4 flex flex-col justify-between space-y-2.5 ${
+                        className={`rounded-2xl border border-[#E2E8F0] bg-[#06161A]/85 p-4 flex flex-col justify-between space-y-2.5 ${
                           isLastOdd ? 'sm:col-span-2' : ''
                         }`}
                       >
-                        <div className="text-xs sm:text-sm font-bold text-[#8C5E14] border-b border-[#E4DEC9] pb-2">
+                        <div className="text-xs sm:text-sm font-bold text-[#1E3A5F] border-b border-[#E2E8F0] pb-2">
                           {branch.title}
                         </div>
                         <ul
@@ -242,7 +242,7 @@ export function App() {
                                 <button
                                   type="button"
                                   onClick={() => goToSceneId('routing', item.targetRouting)}
-                                  className="text-[11px] font-semibold text-[#9A6B1F] hover:underline shrink-0"
+                                  className="text-[11px] font-semibold text-[#1E3A5F] hover:underline shrink-0"
                                 >
                                   تحويل
                                 </button>
@@ -258,9 +258,9 @@ export function App() {
                   })}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-dashed border-[#C7AD77] bg-[#FAF7F0] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="rounded-2xl border border-dashed border-[#C7AD77] bg-[#F8F9FA] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                   <div className="space-y-0.5">
-                    <div className="text-xs sm:text-sm font-bold text-[#8C5E14]">
+                    <div className="text-xs sm:text-sm font-bold text-[#1E3A5F]">
                       افتح المسارات التفصيلية لـ ({axis.title})
                     </div>
                     <p className="text-[11px] text-[#475569]">
@@ -270,7 +270,7 @@ export function App() {
                   <button
                     type="button"
                     onClick={() => requestAxisAccess(axis)}
-                    className="rounded-xl bg-[#9A6B1F] px-4 py-2 text-xs font-bold text-white hover:bg-[#825816] shrink-0"
+                    className="rounded-xl bg-[#1E3A5F] px-4 py-2 text-xs font-bold text-white hover:bg-[#152A46] shrink-0"
                   >
                     دخول بالاسم والإيميل
                   </button>
@@ -288,7 +288,7 @@ export function App() {
       dir="rtl"
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="relative h-screen w-screen overflow-hidden bg-[#F6F4EE] text-[#0F172A] select-none" style={{ fontFamily: `"Cairo", "Noto Sans Arabic", "IBM Plex Arabic", sans-serif` }}
+      className="relative h-screen w-screen overflow-hidden bg-[#F8F9FA] text-[#0F172A] select-none" style={{ fontFamily: `"Cairo", "Noto Sans Arabic", "IBM Plex Arabic", sans-serif` }}
     >
       <style>{`
         @keyframes araakLtrMarquee {
@@ -315,7 +315,7 @@ export function App() {
 
       <aside
         aria-label="التنقل بين المشاهد"
-        className="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 rounded-2xl border border-[#DDD6C7] bg-white/85 shadow-sm backdrop-blur-xl py-4 px-2.5"
+        className="fixed left-5 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white shadow-xs backdrop-blur-xl py-4 px-2.5"
       >
         {SCENE_META.map((scene, idx) => {
           const active = idx === sceneIndex;
@@ -329,7 +329,7 @@ export function App() {
             >
               <span
                 className={`block rounded-full transition-all duration-300 ${
-                  active ? 'h-8 w-2 bg-[#C99E4C]' : 'h-2.5 w-2.5 bg-[#CBD5E1] group-hover:bg-[#9A6B1F]/70'
+                  active ? 'h-8 w-2 bg-[#1E3A5F]' : 'h-2.5 w-2.5 bg-[#CBD5E1] group-hover:bg-[#1E3A5F]/60'
                 }`}
               />
             </button>
@@ -346,13 +346,13 @@ export function App() {
           <img
             src={SCENE_META[0].bgImage}
             alt={ARAAK_IDENTITY.groupName}
-            className="absolute inset-0 h-full w-full object-cover object-center scale-105 opacity-20"
+            className="absolute inset-0 h-full w-full object-cover object-center scale-105 opacity-10"
           />
           <div
             className="absolute inset-0"
             style={{
               background:
-                'linear-gradient(180deg, rgba(246,244,238,0.88) 0%, rgba(244,241,234,0.92) 55%, rgba(239,236,227,0.98) 100%)',
+                'linear-gradient(180deg, rgba(248,249,250,0.92) 0%, rgba(248,249,250,0.96) 100%)',
             }}
           />
 
@@ -363,7 +363,7 @@ export function App() {
             <div className="mx-auto w-full max-w-7xl px-6 py-24 my-auto">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div className="lg:col-span-8 space-y-6">
-                  <div className="inline-flex items-center gap-3 rounded-full border border-[#D7C7A5] bg-white/90 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#8C5E14] shadow-xs backdrop-blur-md">
+                  <div className="inline-flex items-center gap-3 rounded-full border border-[#D7C7A5] bg-white/90 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#1E3A5F] shadow-xs backdrop-blur-md">
                     <span>أكثر من 35 عام في مجال التنمية وتطوير الأعمال</span>
                   </div>
 
@@ -371,7 +371,7 @@ export function App() {
                     <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.35] text-[#0F172A]">
                       مجموعة اراك للتنمية
                     </h1>
-                    <div className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#9A6B1F] tracking-wide pt-1">
+                    <div className="text-xl sm:text-2xl md:text-3xl font-semibold text-[#1E3A5F] tracking-wide pt-1">
                       مستقبل التنمية
                     </div>
                   </div>
@@ -384,23 +384,23 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => goToSceneId('developmental')}
-                      className="rounded-xl bg-[#9A6B1F] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#825816] shadow-xs"
+                      className="rounded-xl bg-[#1E3A5F] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#152A46] shadow-xs"
                     >
                       المسار التنموي والاستشارات
                     </button>
                     <button
                       type="button"
                       onClick={() => goToSceneId('investment')}
-                      className="rounded-xl border border-[#CFC7B6] bg-white/90 px-6 py-3.5 text-sm font-bold text-[#0F172A] backdrop-blur-md transition hover:border-[#9A6B1F] hover:bg-white"
+                      className="rounded-xl border border-[#CFC7B6] bg-white/90 px-6 py-3.5 text-sm font-bold text-[#0F172A] backdrop-blur-md transition hover:border-[#1E3A5F] hover:bg-white"
                     >
                       المسار الاستثماري وشركات المجموعة
                     </button>
                   </div>
                 </div>
 
-                <div className="lg:col-span-4 rounded-3xl border border-[#DDD6C7] bg-white/90 p-6 backdrop-blur-xl space-y-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)]">
+                <div className="lg:col-span-4 rounded-3xl border border-[#E2E8F0] bg-white/90 p-6 backdrop-blur-xl space-y-5 shadow-[0_12px_30px_rgba(15,23,42,0.06)]">
                   <div className="border-b border-[#EAE5DA] pb-4">
-                    <div className="text-xs font-semibold text-[#9A6B1F]">{ARAAK_IDENTITY.reachLabel}</div>
+                    <div className="text-xs font-semibold text-[#1E3A5F]">{ARAAK_IDENTITY.reachLabel}</div>
                     <div className="mt-1 text-4xl font-bold text-[#0F172A]">{ARAAK_IDENTITY.reachMetric}</div>
                   </div>
 
@@ -410,7 +410,7 @@ export function App() {
                       {ARAAK_IDENTITY.values.map((val) => (
                         <span
                           key={val}
-                          className="rounded-xl border border-[#DFCFAF] bg-[#FAF6EE] px-3.5 py-1.5 text-xs font-bold text-[#8C5E14]"
+                          className="rounded-xl border border-[#E2E8F0] bg-[#F8F9FA] px-3.5 py-1.5 text-xs font-bold text-[#1E3A5F]"
                         >
                           {val}
                         </span>
@@ -423,7 +423,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => triggerStep(1)}
-                      className="text-[#9A6B1F] font-bold hover:underline"
+                      className="text-[#1E3A5F] font-bold hover:underline"
                     >
                       اسحب للأسفل ↓
                     </button>
@@ -441,7 +441,7 @@ export function App() {
             alt={SCENE_META[1].shortTitle}
             className="absolute inset-0 h-full w-full object-cover opacity-10"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5EF]/92 via-[#F5F2EA]/95 to-[#EFECE3]/98" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F8F9FA]/92 via-[#F8F9FA]/95 to-[#F8F9FA]/98" />
 
           <div
             ref={(el) => (sceneScrollRefs.current[1] = el)}
@@ -450,13 +450,13 @@ export function App() {
             <div className="mx-auto max-w-7xl px-6 pt-28 pb-24 space-y-8">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAE5DA] pb-4">
                 <div>
-                  <span className="text-xs font-bold text-[#9A6B1F]">{SCENE_META[1].eyebrow}</span>
+                  <span className="text-xs font-bold text-[#1E3A5F]">{SCENE_META[1].eyebrow}</span>
                   <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A] mt-1">
                     التنمية والتدريب والاستشارات والاعتمادات
                   </h2>
                 </div>
                 {visitorData && (
-                  <span className="rounded-xl border border-[#DFCFAF] bg-white px-4 py-2 text-xs font-semibold text-[#8C5E14] shadow-2xs">
+                  <span className="rounded-xl border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#1E3A5F] shadow-2xs">
                     مرحباً {visitorData.name} — التفاصيل مفتوحة
                   </span>
                 )}
@@ -474,7 +474,7 @@ export function App() {
             alt={featuredCompany.name}
             className="absolute inset-0 h-full w-full object-cover opacity-10 transition-all duration-700"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5EF]/92 via-[#F5F2EA]/95 to-[#EFECE3]/98" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F8F9FA]/92 via-[#F8F9FA]/95 to-[#F8F9FA]/98" />
 
           <div
             ref={(el) => (sceneScrollRefs.current[2] = el)}
@@ -483,7 +483,7 @@ export function App() {
             <div className="mx-auto max-w-7xl px-6 pt-28 pb-24 space-y-7">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#EAE5DA] pb-4">
                 <div>
-                  <span className="text-xs font-bold text-[#9A6B1F]">{SCENE_META[2].eyebrow}</span>
+                  <span className="text-xs font-bold text-[#1E3A5F]">{SCENE_META[2].eyebrow}</span>
                   <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A] mt-1">
                     منظومة شركات مجموعة أراك
                   </h2>
@@ -491,7 +491,7 @@ export function App() {
                 <button
                   type="button"
                   onClick={() => setMarqueePaused((p) => !p)}
-                  className="rounded-xl border border-[#D8D0C0] bg-white px-3.5 py-2 text-xs font-medium text-[#1E293B] hover:border-[#9A6B1F]"
+                  className="rounded-xl border border-[#D8D0C0] bg-white px-3.5 py-2 text-xs font-medium text-[#1E293B] hover:border-[#1E3A5F]"
                 >
                   {marqueePaused ? 'تشغيل الشريط المتحرك' : 'إيقاف الشريط مؤقتاً'}
                 </button>
@@ -499,7 +499,7 @@ export function App() {
 
               <div
                 dir="ltr"
-                className="w-full overflow-hidden rounded-2xl border border-[#DDD4C0] bg-white/85 backdrop-blur-xl py-2.5"
+                className="w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white/85 backdrop-blur-xl py-2.5"
               >
                 <div className={`araak-ltr-marquee gap-3.5 px-2 ${marqueePaused ? 'paused' : ''}`}>
                   {[...ARAAK_COMPANIES, ...ARAAK_COMPANIES].map((comp, idx) => (
@@ -509,12 +509,12 @@ export function App() {
                       onClick={() => setFeaturedCompanyId(comp.id)}
                       className={`flex items-center gap-2.5 rounded-xl border px-4 py-2 text-xs whitespace-nowrap transition ${
                         featuredCompany.id === comp.id
-                          ? 'border-[#C99E4C] bg-[#C99E4C]/20 text-white'
-                          : 'border-[#E4DEC9] bg-[#06161A]/80 text-slate-200 hover:border-[#C99E4C]/50'
+                          ? 'border-[#1E3A5F] bg-[#1E3A5F]/20 text-white'
+                          : 'border-[#E2E8F0] bg-[#06161A]/80 text-slate-200 hover:border-[#1E3A5F]/50'
                       }`}
                     >
-                      <span className="font-mono font-semibold text-[#9A6B1F]">{comp.code}</span>
-                      <span className="font-bold text-[#8C5E14]">{comp.name}</span>
+                      <span className="font-mono font-semibold text-[#1E3A5F]">{comp.code}</span>
+                      <span className="font-bold text-[#1E3A5F]">{comp.name}</span>
                       <span className="text-[#64748B]">•</span>
                       <span>{comp.headline}</span>
                     </button>
@@ -523,7 +523,7 @@ export function App() {
               </div>
 
               {/* حاوية مستقلة لاستعراض كيانات المجموعة */}
-              <div className="rounded-3xl border border-[#DDD6C7] bg-white/90 backdrop-blur-xl p-5 shadow-[0_10px_26px_rgba(15,23,42,0.05)]">
+              <div className="rounded-3xl border border-[#E2E8F0] bg-white/90 backdrop-blur-xl p-5 shadow-[0_10px_26px_rgba(15,23,42,0.05)]">
                 <HeroEntityShowcase
                   onNavigateScene={(scene) => goToSceneId(scene)}
                   onDirectContact={(targetName) => goToSceneId('routing', targetName)}
@@ -531,7 +531,7 @@ export function App() {
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div className="lg:col-span-5 rounded-3xl border border-[#DDD6C7] bg-white/95 backdrop-blur-xl overflow-hidden flex flex-col justify-between shadow-[0_12px_30px_rgba(15,23,42,0.06)]">
+                <div className="lg:col-span-5 rounded-3xl border border-[#E2E8F0] bg-white/95 backdrop-blur-xl overflow-hidden flex flex-col justify-between shadow-[0_12px_30px_rgba(15,23,42,0.06)]">
                   <div>
                     <div className="relative h-52 w-full overflow-hidden">
                       <img
@@ -540,14 +540,14 @@ export function App() {
                         className="h-full w-full object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
-                      <span className="absolute top-4 right-4 rounded-full border border-white/20 bg-[#06161A]/80 px-3.5 py-1 text-xs font-bold text-[#8C5E14] backdrop-blur-md">
+                      <span className="absolute top-4 right-4 rounded-full border border-white/20 bg-[#06161A]/80 px-3.5 py-1 text-xs font-bold text-[#1E3A5F] backdrop-blur-md">
                         {featuredCompany.sector}
                       </span>
                     </div>
                     <div className="p-6 space-y-2.5">
-                      <div className="text-xs font-mono font-semibold text-[#9A6B1F]">كيان رقم {featuredCompany.code}</div>
+                      <div className="text-xs font-mono font-semibold text-[#1E3A5F]">كيان رقم {featuredCompany.code}</div>
                       <h3 className="text-2xl font-bold text-[#0F172A]">{featuredCompany.name}</h3>
-                      <div className="text-sm font-bold text-[#8C5E14]">{featuredCompany.headline}</div>
+                      <div className="text-sm font-bold text-[#1E3A5F]">{featuredCompany.headline}</div>
                       <p className="text-xs sm:text-sm text-[#334155] leading-relaxed pt-1">
                         {featuredCompany.scope}
                       </p>
@@ -557,7 +557,7 @@ export function App() {
                     <button
                       type="button"
                       onClick={() => goToSceneId('routing', featuredCompany.routingKey)}
-                      className="w-full rounded-xl bg-[#9A6B1F] py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#825816] transition"
+                      className="w-full rounded-xl bg-[#1E3A5F] py-3 text-xs sm:text-sm font-bold text-white hover:bg-[#152A46] transition"
                     >
                       تواصل مباشر مع {featuredCompany.name}
                     </button>
@@ -574,27 +574,27 @@ export function App() {
                         onClick={() => setFeaturedCompanyId(comp.id)}
                         className={`cursor-pointer rounded-2xl border p-4 backdrop-blur-xl transition-all flex flex-col justify-between gap-2 ${
                           selected
-                            ? 'border-[#C99E4C] bg-[#C99E4C]/15 shadow-lg'
-                            : 'border-[#E4DEC9] bg-[#091B22]/65 hover:border-white/30'
+                            ? 'border-[#1E3A5F] bg-[#1E3A5F]/15 shadow-lg'
+                            : 'border-[#E2E8F0] bg-[#091B22]/65 hover:border-white/30'
                         }`}
                       >
                         <div>
                           <div className="flex items-center justify-between text-[11px]">
-                            <span className="text-[#C99E4C] font-mono">{comp.code}</span>
+                            <span className="text-[#1E3A5F] font-mono">{comp.code}</span>
                             <span className="text-[#64748B]">{comp.sector}</span>
                           </div>
                           <h4 className="text-base font-bold text-[#0F172A] mt-1">{comp.name}</h4>
                           <p className="text-[11px] text-[#475569] mt-0.5 line-clamp-2">{comp.headline}</p>
                         </div>
-                        <div className="flex items-center justify-between pt-2 border-t border-[#E4DEC9] text-[11px]">
-                          <span className="text-[#8C5E14]">معاينة التفاصيل</span>
+                        <div className="flex items-center justify-between pt-2 border-t border-[#E2E8F0] text-[11px]">
+                          <span className="text-[#1E3A5F]">معاينة التفاصيل</span>
                           <button
                             type="button"
                             onClick={(e) => {
                               e.stopPropagation();
                               goToSceneId('routing', comp.routingKey);
                             }}
-                            className="underline font-medium text-[#334155] hover:text-[#9A6B1F]"
+                            className="underline font-medium text-[#334155] hover:text-[#1E3A5F]"
                           >
                             تحويل
                           </button>
@@ -615,7 +615,7 @@ export function App() {
             alt={SCENE_META[3].shortTitle}
             className="absolute inset-0 h-full w-full object-cover opacity-10"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5EF]/92 via-[#F5F2EA]/95 to-[#EFECE3]/98" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F8F9FA]/92 via-[#F8F9FA]/95 to-[#F8F9FA]/98" />
 
           <div
             ref={(el) => (sceneScrollRefs.current[3] = el)}
@@ -623,7 +623,7 @@ export function App() {
           >
             <div className="mx-auto max-w-7xl px-6 pt-28 pb-24 space-y-8">
               <div className="border-b border-[#EAE5DA] pb-4">
-                <span className="text-xs font-bold text-[#9A6B1F]">{SCENE_META[3].eyebrow}</span>
+                <span className="text-xs font-bold text-[#1E3A5F]">{SCENE_META[3].eyebrow}</span>
                 <h2 className="text-3xl md:text-4xl font-bold text-[#0F172A] mt-1">
                   المشاريع والمبادرات والإصدارات التنموية
                 </h2>
@@ -631,18 +631,18 @@ export function App() {
 
               {renderAxisGrid(INITIATIVES_AND_PUBLICATIONS)}
 
-              <div className="rounded-3xl border border-[#DDD6C7] bg-white/90 backdrop-blur-xl p-6 space-y-4 shadow-[0_10px_28px_rgba(15,23,42,0.05)]">
-                <div className="flex items-center justify-between border-b border-[#E4DEC9] pb-3">
+              <div className="rounded-3xl border border-[#E2E8F0] bg-white/90 backdrop-blur-xl p-6 space-y-4 shadow-[0_10px_28px_rgba(15,23,42,0.05)]">
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                   <h3 className="text-lg font-extrabold text-[#0F172A]">أبرز الأخبار والشراكات التنموية</h3>
-                  <span className="text-xs font-semibold text-[#C99E4C]">araak.org</span>
+                  <span className="text-xs font-semibold text-[#1E3A5F]">araak.org</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {ARAAK_NEWS_HIGHLIGHTS.map((news) => (
                     <div
                       key={news.id}
-                      className="rounded-2xl border border-[#E4DEC9] bg-[#06161A]/85 p-4 space-y-1.5"
+                      className="rounded-2xl border border-[#E2E8F0] bg-[#06161A]/85 p-4 space-y-1.5"
                     >
-                      <div className="text-[11px] font-bold text-[#9A6B1F]">{news.tag}</div>
+                      <div className="text-[11px] font-bold text-[#1E3A5F]">{news.tag}</div>
                       <div className="text-sm font-bold text-[#0F172A] leading-snug">{news.title}</div>
                       <p className="text-xs text-[#475569] leading-relaxed">{news.summary}</p>
                     </div>
@@ -662,7 +662,7 @@ export function App() {
             alt={SCENE_META[4].shortTitle}
             className="absolute inset-0 h-full w-full object-cover opacity-10"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#F7F5EF]/92 via-[#F5F2EA]/95 to-[#EFECE3]/98" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#F8F9FA]/92 via-[#F8F9FA]/95 to-[#F8F9FA]/98" />
 
           <div
             ref={(el) => (sceneScrollRefs.current[4] = el)}
@@ -692,6 +692,7 @@ export function App() {
 }
 
 export default App;
+
 
 
 
