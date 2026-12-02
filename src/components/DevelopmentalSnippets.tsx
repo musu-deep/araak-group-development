@@ -6,6 +6,7 @@ interface Snippet {
   highlight: string;
   body: string;
   accentColor: string;
+  badgeBg: string;
   image: string;
 }
 
@@ -14,42 +15,48 @@ const SNIPPETS: Snippet[] = [
     id: 1,
     highlight: 'توطينُ القيم',
     body: 'هو الأساس الذي يحوّل الموارد إلى أثرٍ تنموي مستدام.',
-    accentColor: '#9ED15B',
+    accentColor: '#3A6B22',
+    badgeBg: 'rgba(58, 107, 34, 0.10)',
     image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 2,
     highlight: 'القيادةُ الواعية',
     body: 'تبدأ من وضوح الرؤية وتتكامل بتمكين الإنسان وبناء المؤسسات.',
-    accentColor: '#C99E4C',
+    accentColor: '#8C5E14',
+    badgeBg: 'rgba(140, 94, 20, 0.10)',
     image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 3,
     highlight: 'الابتكارُ المؤسسي',
     body: 'جسرٌ يربط أصالة المبادئ بمرونة المستقبل ومتطلبات العصر.',
-    accentColor: '#E59D3B',
+    accentColor: '#9C5A16',
+    badgeBg: 'rgba(156, 90, 22, 0.10)',
     image: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 4,
     highlight: 'جمالُ الإنسان',
     body: 'في تناسقِ ظاهره، وصفاءِ باطنه، ونُبلِ أثره.',
-    accentColor: '#9ED15B',
+    accentColor: '#3A6B22',
+    badgeBg: 'rgba(58, 107, 34, 0.10)',
     image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 5,
     highlight: 'التنميةُ الحقيقية',
     body: 'تقاس بقدرة المجتمع على إنتاج المعرفة وصناعة الفرص.',
-    accentColor: '#C99E4C',
+    accentColor: '#8C5E14',
+    badgeBg: 'rgba(140, 94, 20, 0.10)',
     image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 6,
     highlight: 'الأثرُ الباقي',
     body: 'يصنعه عملٌ متقن، ورسالةٌ سامية، وتعاونٌ يثمر خيراً للجميع.',
-    accentColor: '#D9534F',
+    accentColor: '#9E3B2B',
+    badgeBg: 'rgba(158, 59, 43, 0.10)',
     image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80',
   },
 ];
@@ -75,89 +82,109 @@ export const DevelopmentalSnippets: React.FC = () => {
   };
 
   return (
-    <section id="snippets" dir="rtl" className="py-16 px-4 sm:px-8 max-w-6xl mx-auto">
-      <div className="relative overflow-hidden rounded-3xl border border-amber-500/20 bg-[#0B1210] shadow-2xl min-h-[460px] flex flex-col justify-between">
+    <section id="snippets" dir="rtl" className="w-full">
+      <div className="relative overflow-hidden rounded-3xl border border-[#DDD6C7] bg-[#FCFBF8] shadow-[0_14px_34px_rgba(15,23,42,0.06)]">
+        {/* طبقة خلفية خفيفة جداً وهادئة في الوضع النهاري */}
         <div
-          className="absolute inset-0 bg-cover bg-center transition-all duration-700 scale-105"
+          className="absolute inset-0 bg-cover bg-center opacity-[0.08] transition-all duration-700"
           style={{ backgroundImage: `url(${current.image})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-[#090E0C] via-[#090E0C]/90 to-[#090E0C]/35" />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#FCFBF8]/95 via-[#F8F6F1]/90 to-[#F3F0E8]/85" />
 
-        <div className="absolute bottom-24 right-10 w-36 h-36 rounded-full border border-[#9ED15B]/20 flex items-center justify-center pointer-events-none">
-          <div className="w-24 h-24 rounded-full border border-[#C99E4C]/25 flex items-center justify-center bg-[#9ED15B]/5">
-            <Sprout className="w-10 h-10 text-[#9ED15B]/60" />
-          </div>
-        </div>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-7 items-center">
+          {/* الجانب الأيمن: القصاصة النشطة */}
+          <div className="lg:col-span-7 flex flex-col justify-between space-y-5 lg:border-l lg:border-[#E5DFD2] lg:pl-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-xl border border-[#D8D0C0]"
+                  style={{ backgroundColor: current.badgeBg, color: current.accentColor }}
+                >
+                  <Sprout className="w-4 h-4" />
+                </span>
+                <span className="font-bold text-base sm:text-lg" style={{ color: current.accentColor }}>
+                  قصاصات تنموية
+                </span>
+                <span className="hidden sm:inline-block h-[2px] w-14 bg-gradient-to-l from-[#C7B99E] to-transparent" />
+              </div>
 
-        <div className="relative z-10 flex items-center justify-between px-8 pt-8">
-          <div className="flex items-center gap-4">
-            <span className="text-[#9ED15B] font-semibold tracking-wide text-lg">
-              قصاصات تنموية
-            </span>
-            <div className="hidden sm:flex items-center gap-1.5">
-              <span className="h-[2px] w-20 bg-gradient-to-l from-[#9ED15B] to-transparent" />
-              <span className="h-[2px] w-6 bg-[#9ED15B]" />
-              <span className="h-[2px] w-4 bg-[#E59D3B]" />
-              <span className="h-[2px] w-3 bg-[#D9534F]" />
+              <span className="px-3 py-1 rounded-full border border-[#D8CEBA] bg-white text-xs font-bold text-[#475569]">
+                {current.id} / {SNIPPETS.length}
+              </span>
             </div>
-          </div>
 
-          <div className="px-4 py-1.5 rounded-full border border-[#C99E4C]/40 bg-black/50 backdrop-blur-md text-sm font-bold text-[#E6D5A7] tracking-wider">
-            {current.id} / {SNIPPETS.length}
-          </div>
-        </div>
+            <blockquote className="text-lg sm:text-2xl font-bold leading-[1.85] text-[#0F172A]">
+              <span className="text-[#94A3B8] ml-1.5">”</span>
+              <span style={{ color: current.accentColor }}>{current.highlight}</span>{' '}
+              <span>{current.body}</span>
+              <span className="text-[#94A3B8] mr-1.5">“</span>
+            </blockquote>
 
-        <div className="relative z-10 px-8 sm:px-14 my-10 max-w-3xl">
-          <blockquote className="text-xl sm:text-3xl md:text-[34px] font-bold leading-[1.85] sm:leading-[1.95] text-white tracking-normal">
-            <span className="text-white/40 ml-2">”</span>
-            <span style={{ color: current.accentColor }}>{current.highlight}</span>{' '}
-            <span>{current.body}</span>
-            <span className="text-white/40 mr-2">“</span>
-          </blockquote>
-          <div
-            className="h-1 w-20 mt-7 rounded-full transition-colors duration-500"
-            style={{ backgroundColor: current.accentColor }}
-          />
-        </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E6E0D3]">
+              <div className="flex items-center gap-2.5">
+                <span className="text-xs font-bold text-[#132A2E]">مجموعة أراك للتنمية</span>
+                <span className="text-slate-400">•</span>
+                <span className="text-[11px] text-[#475569]">أكثر من 35 عاماً في مجال التنمية وتطوير الأعمال</span>
+              </div>
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-8 py-5 bg-black/60 backdrop-blur-md border-t border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#D9534F] via-[#E59D3B] to-[#9ED15B] p-[2px]">
-              <div className="w-full h-full rounded-full bg-[#090E0C] flex items-center justify-center text-xs font-bold text-[#9ED15B]">
-                أراك
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#D8D1C2] bg-white hover:bg-[#F2EFE8] text-xs font-medium text-[#1E293B] transition"
+                >
+                  {copied ? <Check className="w-3.5 h-3.5 text-[#3A6B22]" /> : <Share2 className="w-3.5 h-3.5" />}
+                  <span>{copied ? 'تم النسخ' : 'مشاركة'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="القصاصة السابقة"
+                  className="p-1.5 rounded-xl border border-[#D8D1C2] bg-white hover:border-[#9A6B1F] text-[#1E293B] transition"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="القصاصة التالية"
+                  className="p-1.5 rounded-xl border border-[#D8D1C2] bg-white hover:border-[#9A6B1F] text-[#1E293B] transition"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
               </div>
             </div>
-            <div>
-              <div className="text-sm font-bold text-[#9ED15B]">مجموعة أراك للتنمية</div>
-              <div className="text-[11px] text-gray-300">نحو توطين القيم لتمكين التنمية</div>
-            </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              onClick={handleCopy}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs text-white transition"
-              title="نسخ القصاصة"
-            >
-              {copied ? <Check className="w-4 h-4 text-[#9ED15B]" /> : <Share2 className="w-4 h-4" />}
-              <span>{copied ? 'تم النسخ' : 'مشاركة'}</span>
-            </button>
-
-            <button
-              onClick={handlePrev}
-              aria-label="القصاصة السابقة"
-              className="p-2 rounded-full border border-white/15 bg-black/40 hover:border-[#9ED15B] text-white transition"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-
-            <button
-              onClick={handleNext}
-              aria-label="القصاصة التالية"
-              className="p-2 rounded-full border border-white/15 bg-black/40 hover:border-[#9ED15B] text-white transition"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
+          {/* الجانب الأيسر: قائمة القصاصات الست بتدرجات فاتحة متباينة */}
+          <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {SNIPPETS.map((item, idx) => {
+              const active = idx === currentIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setCurrentIndex(idx)}
+                  className={`text-right rounded-2xl border p-3 transition-all flex flex-col justify-between gap-1.5 ${
+                    active
+                      ? 'border-[#A97828] bg-white shadow-sm ring-1 ring-[#A97828]/25'
+                      : 'border-[#E3DDD0] bg-white/75 hover:bg-white hover:border-[#C8BFA9]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-bold" style={{ color: item.accentColor }}>
+                      {item.highlight}
+                    </span>
+                    <span className="font-mono text-[#64748B]">0{item.id}</span>
+                  </div>
+                  <p className="text-[11px] text-[#475569] line-clamp-2 leading-relaxed">
+                    {item.body}
+                  </p>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
